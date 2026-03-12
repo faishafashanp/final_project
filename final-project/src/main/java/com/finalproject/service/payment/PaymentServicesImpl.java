@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -36,5 +37,10 @@ public class PaymentServicesImpl implements PaymentService{
         paymentRepository.save(payment);
 
         return PaymentMapper.toResponse(payment);
+    }
+
+    @Override
+    public List<PaymentEntity> getAllPayments() {
+        return paymentRepository.findAll();
     }
 }

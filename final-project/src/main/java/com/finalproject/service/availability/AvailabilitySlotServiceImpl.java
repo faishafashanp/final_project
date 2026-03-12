@@ -53,4 +53,11 @@ public class AvailabilitySlotServiceImpl implements AvailabilitySlotService{
                 .map(AvailabilitySlotMapper::toResponse)
                 .toList();
     }
+
+    public List<AvailabilitySlotResponse> getAllSlots() {
+        return slotRepository.findAll()
+                .stream()
+                .map(AvailabilitySlotMapper::toResponse)
+                .toList();
+    }
 }
