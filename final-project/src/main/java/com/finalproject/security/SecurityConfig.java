@@ -26,15 +26,10 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-
                         .requestMatchers("/auth/**").permitAll()
-
-                        .requestMatchers("/slots/**").hasRole("CONSULTANT")
-
+                        .requestMatchers("/availability", "/availability/**").hasRole("CONSULTANT")
                         .requestMatchers("/bookings/**").hasRole("CUSTOMER")
-
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-
                         .anyRequest().authenticated()
                 )
 

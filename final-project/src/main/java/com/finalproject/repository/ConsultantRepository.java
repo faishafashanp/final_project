@@ -10,4 +10,6 @@ import java.util.List;
 public interface ConsultantRepository extends JpaRepository<ConsultantEntity, Long> {
 
     List<ConsultantEntity> findByExperienceLevel(ConsultantEntity.ExperienceLevel experienceLevel);
+
+    Long countByIsActive(Boolean isActive);
 }
